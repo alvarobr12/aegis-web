@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-view="intro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'" />
+  <meta name="robots" content="noindex" />
+  <title>AEGIS</title>
+  <link rel="icon" href="../img/eye.ico" sizes="16x16 32x32 48x48">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <header class="bar">
+    <span class="logo">AEGIS</span>
+    <span class="name" id="name"></span>
+    <span class="model" id="model"></span>
+    <time class="clock" id="clock">00:00</time>
+    <button type="button" class="quiet" id="stop">Interrupt</button>
+    <button type="button" class="quiet" id="again" hidden>New combat</button>
+  </header>
+
+  <section class="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <div class="intro">
+      <h1 class="logo">AEGIS</h1>
+      <p class="pitch">One agent attacks your app. Another defends it.</p>
+
+      <form id="launch">
+        <label for="target">What do you want to analyze?</label>
+        <input id="target" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your project folder" />
+        <p class="help">Empty uses the bundled test app.</p>
+        <fieldset id="modes"><legend class="sr">How hard it tries</legend></fieldset>
+        <p class="help" id="modeNote"></p>
+        <div class="go"><button type="submit" class="main" id="start">Start combat</button><p id="last"></p></div>
+      </form>
+
+      <div class="problem" id="problem" role="alert" hidden>
+        <strong id="problemText"></strong><p id="problemHint"></p>
+        <details id="problemMore"><summary>Technical detail</summary><pre id="problemLog"></pre></details>
+      </div>
+    </div>
+
+    <p class="wall" id="wall"></p>
+    <div class="score"><b id="score">--</b><p><strong id="grade"></strong><span id="standing"></span></p></div>
+  </section>
+
+  <main class="fight">
+    <ol class="track" id="track"></ol>
+    <div class="now">
+      <h2 id="headline" role="status"></h2>
+      <div class="acts" id="acts" hidden>
+        <button type="button" class="main" id="apply">Copy the changes to your project</button>
+        <button type="button" class="quiet" id="check">Replay the attacks</button>
+        <a class="quiet" id="report" target="_blank" rel="noopener">Full report</a>
+      </div>
+    </div>
+    <p class="notes" id="notes" hidden></p>
+
+    <div class="panes">
+      <section class="left">
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tabStory" aria-controls="story" aria-selected="true">Story</button>
+          <button type="button" role="tab" id="tabChanges" aria-controls="changes" aria-selected="false" hidden>Changes</button>
+        </div>
+        <div class="scroll" id="story" role="tabpanel" aria-labelledby="tabStory" tabindex="0"></div>
+        <div class="scroll" id="changes" role="tabpanel" aria-labelledby="tabChanges" tabindex="0" hidden></div>
+      </section>
+      <section class="right">
+        <div class="tabs"><h3>Findings</h3><span id="count"></span></div>
+        <div class="scroll"><ul id="findings"></ul><p class="empty" id="none">Each bug AEGIS can reproduce on its own will show here.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">Copy the changes to your project</h2>
+    <p>These files will change. The originals are kept aside.</p>
+    <ul id="confirmFiles"></ul>
+    <form method="dialog"><button class="quiet" value="">Cancel</button><button class="main" value="yes">Copy</button></form>
+  </dialog>
+
+  <svg class="hand" id="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2v18l5-5 3.2 7 3-1.4L12 14h7z"/></svg>
+
+  <script src="combat.js"></script>
+  <script src="demo.js"></script>
+  <script src="../js/scene.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

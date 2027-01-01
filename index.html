@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>AEGIS</title>
+<meta name="description" data-i18n="meta" content="AEGIS finds the holes in your local web project, proves them and closes them. Two AI agents, one attacks and the other defends, and every attack is replayed to check it. Open source.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AEGIS">
+<meta property="og:description" content="One agent attacks your app. Another defends it. Free and open source.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/eye.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/DotGothic16-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexSans-SemiBold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/boot.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="AEGIS"><img class="eye" id="eye" src="img/eye.png" width="44" height="44" alt=""><span class="logo">AEGIS</span></a>
+  <div class="side">
+    <div class="lang" role="group" data-i18n-label="nav.lang" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      <button type="button" data-lang="es" lang="es" aria-label="Español">ES</button>
+    </div>
+    <a class="quiet" href="https://github.com/alvarobr12/aegis" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="slot" data-slot="hero"></div>
+  <div class="hero-copy">
+    <div class="wordmark" id="mark"><span class="logo" aria-hidden="true">AEGIS</span></div>
+    <h1 data-i18n="hero.title">One agent attacks your app.<br>Another defends it.</h1>
+    <p class="lead" data-i18n="hero.sub">AEGIS finds the holes in your local web project, proves them and closes them. Free and open source.</p>
+    <div class="cta">
+      <a class="main" href="#start" data-i18n="cta.start">Get started</a>
+      <a class="quiet" href="https://github.com/alvarobr12/aegis" target="_blank" rel="noopener" data-i18n="cta.github">View on GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="how" aria-labelledby="howTitle">
+  <h2 class="sr" id="howTitle" data-i18n="how.t">How it works</h2>
+  <div class="pin">
+    <div class="arena" aria-hidden="true">
+      <div class="slot" data-slot="shield"></div>
+      <div class="slot" data-slot="cube"><p data-i18n="how.app">your app</p></div>
+      <div class="note" id="note"><div class="num"></div><p></p></div>
+    </div>
+    <ol class="beats" id="beats">
+      <li class="beat">
+        <h3 data-i18n="how.1.t">The Red Team breaks in.</h3>
+        <p data-i18n="how.1.d">A quote in the username, and it's admin.</p>
+        <pre class="log"><span>POST /api/login</span>
+<span class="r">{"username": "admin' --", …}</span>
+<span>200 {"role": "admin", …}</span></pre>
+      </li>
+      <li class="beat">
+        <h3 data-i18n="how.2.t">AEGIS replays it.</h3>
+        <p data-i18n="how.2.d">Clean session, same request. Only what repeats counts.</p>
+        <pre class="log"><span>POST /api/login</span>
+<span class="g">{"username": "admin' --", …}</span>
+<span>200</span> <strong class="r" data-i18n="how.proven">Proven</strong></pre>
+      </li>
+      <li class="beat">
+        <h3 data-i18n="how.3.t">The Blue Team shuts the door.</h3>
+        <p data-i18n="how.3.d">The cause, fixed in a copy of your code.</p>
+        <pre class="log"><span class="r">- WHERE username = '{u}'</span>
+<span>+ WHERE username = ?</span>
+<span>+ execute(query, (u, p))</span></pre>
+      </li>
+      <li class="beat">
+        <h3 data-i18n="how.4.t">AEGIS attacks again.</h3>
+        <p data-i18n="how.4.d">App restarted, same attack. No way in.</p>
+        <pre class="log"><span>POST /api/login</span>
+<span class="g">{"username": "admin' --", …}</span>
+<span>401</span> <strong data-i18n="how.fixed">Fixed</strong></pre>
+      </li>
+    </ol>
+    <div class="track" id="track" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="solid see" id="see">
+  <div class="wrap shot">
+    <h2 class="huge" data-i18n="see.term.t">In your terminal.</h2>
+    <figure class="film" id="filmTerm">
+      <div class="frame">
+        <div class="top"><i></i><i></i><i></i><span>aegis</span><button type="button" class="pause" data-i18n-label="see.pause" aria-label="Pause or play"></button></div>
+        <div class="screen"><canvas id="term" role="img" data-i18n-label="see.term.alt" aria-label="A combat in the AEGIS terminal: the Red Team proves three findings and the score drops to 23; the Blue Team fixes them and it ends at 100."></canvas></div>
+      </div>
+    </figure>
+  </div>
+  <div class="wrap shot">
+    <h2 class="huge" data-i18n="see.web.t">Or in your browser.</h2>
+    <figure class="film" id="filmWeb">
+      <div class="frame">
+        <div class="top"><i></i><i></i><i></i><span>127.0.0.1:7000</span><button type="button" class="pause" data-i18n-label="see.pause" aria-label="Pause or play"></button></div>
+        <div class="screen" id="panel" role="img" data-i18n-label="see.web.alt" aria-label="The same combat in the AEGIS web panel: the score, the story of each team, the findings and the changes in the code."></div>
+      </div>
+      <figcaption data-i18n="see.note">Recorded from the real app. In this demo the agents follow a script.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slab" id="score" aria-labelledby="scoreTitle">
+  <div class="wrap">
+    <div class="toy" id="toy"><h2 class="huge" id="scoreTitle" data-i18n="score.t">A score from 0 to 100.</h2></div>
+    <p class="says" id="toySays" role="status"></p>
+    <div class="adds" id="adds">
+      <button type="button" data-cost="40"><i class="sev n4"></i><span data-i18n="sev.critical">Critical</span><b>−40</b></button>
+      <button type="button" data-cost="25"><i class="sev n3"></i><span data-i18n="sev.high">High</span><b>−25</b></button>
+      <button type="button" data-cost="12"><i class="sev n2"></i><span data-i18n="sev.medium">Medium</span><b>−12</b></button>
+      <button type="button" data-cost="5"><i class="sev n1"></i><span data-i18n="sev.low">Low</span><b>−5</b></button>
+      <button type="button" class="fix" id="fix" data-i18n="score.fix">Fix everything</button>
+    </div>
+  </div>
+</section>
+
+<section class="closer" id="start">
+  <div class="slot" data-slot="end"></div>
+  <div class="closer-copy">
+    <h2 class="huge" data-i18n="end.t">Try it on your project.</h2>
+    <div class="code"><pre><code><span>git clone https://github.com/alvarobr12/<wbr>aegis</span>
+<span>cd aegis</span>
+<span>uv venv --python 3.11</span>
+<span>source .venv/bin/activate</span>
+<span>uv pip install -e .</span>
+<span>aegis</span></code></pre><button type="button" class="copy" data-i18n="copy">Copy</button></div>
+    <div class="code inside"><pre><code><span>/connect deepseek <span data-i18n="start.key">YOUR_KEY</span></span>
+<span>/engage</span></code></pre><button type="button" class="copy" data-i18n="copy">Copy</button></div>
+    <p data-i18n="end.d">You need Python 3.11, <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a> and an AI: DeepSeek, NEAR AI, or a local one with Ollama.</p>
+    <p data-i18n="end.safe">It works on a copy. Your code isn't touched until you say so.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p data-i18n="foot.use">Use it only on projects of your own or ones you have permission for.</p>
+  <p><a href="https://github.com/alvarobr12" target="_blank" rel="noopener" data-i18n="foot.made">Made by Álvaro Blanca</a><a href="https://github.com/alvarobr12/aegis/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="foot.license">MIT License</a></p>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/pixels.js"></script>
+<script src="js/term.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
